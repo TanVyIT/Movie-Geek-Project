@@ -11,3 +11,16 @@ cluster.png
 **/__pycache__/*
 analytics/migrations/*
 
+# Python bytecode
+*.py[cod]
+*$py.class
+
+# OS rác
+Thumbs.db
+desktop.ini
+
+# IDE rác (nếu bạn dùng VS Code)
+.vscode/
+
+# Django logs
+*.log

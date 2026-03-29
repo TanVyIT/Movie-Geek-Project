@@ -137,9 +137,14 @@ def dictfetchall(cursor):
 
 
 def get_api_key():
-    # Load credentials
-    cred = json.loads(open(".prs").read())
-    return cred['themoviedb_apikey']
+    try:
+        # Đọc file .prs ở ngay thư mục gốc của dự án
+        with open('.prs', 'r') as f:
+            config = json.load(f)
+            return config.get('themoviedb_apikey')
+    except FileNotFoundError:
+        print("Lỗi: Không tìm thấy file .prs chứa API Key")
+        return None
 
 
 def get_genres():
